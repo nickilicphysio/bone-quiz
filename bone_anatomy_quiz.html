@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Bone Anatomy Quiz</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#F7F4EF;display:flex;flex-direction:column;align-items:center;padding:22px 12px 32px;min-height:100vh}
+.hd{text-align:center;margin-bottom:16px}
+.hd h1{font-size:.9rem;color:#2B5F8E;letter-spacing:.1em;text-transform:uppercase;font-weight:normal;margin-bottom:3px}
+.hd p{font-size:.78rem;color:#999;font-style:italic}
+.wrap{width:100%;max-width:500px}
+.wrap svg{width:100%;height:auto;display:block;overflow:visible}
+select{font-family:Georgia,serif;font-size:.75rem;padding:3px 5px;border:1.5px solid #B8A882;border-radius:3px;background:#fff;color:#333;width:100%;cursor:pointer}
+select:focus{outline:2px solid #2B5F8E}
+select.ok{border-color:#4A9B6F!important;background:#EBF5F0!important;color:#2D7A52!important}
+select.bad{border-color:#C0392B!important;background:#FAEAEA!important;color:#C0392B!important}
+.ctrls{margin-top:14px;display:flex;gap:10px;justify-content:center}
+.btn-go{padding:8px 22px;background:#2B5F8E;color:#fff;border:none;border-radius:4px;font-family:Georgia,serif;font-size:.88rem;cursor:pointer}
+.btn-go:hover{background:#1D4369}
+.btn-go:disabled{background:#aaa;cursor:default}
+.btn-try{padding:8px 22px;background:transparent;color:#2B5F8E;border:1.5px solid #2B5F8E;border-radius:4px;font-family:Georgia,serif;font-size:.88rem;cursor:pointer;display:none}
+.btn-try:hover{background:#2B5F8E;color:#fff}
+.result{margin-top:12px;text-align:center;font-size:.85rem;color:#333;max-width:470px;min-height:22px}
+.sc{font-weight:bold;color:#2B5F8E}
+.exps{margin-top:12px;max-width:470px;width:100%}
+.exp{font-size:.78rem;color:#444;padding:6px 10px 6px 11px;border-left:3px solid #ccc;margin-bottom:7px;line-height:1.5;font-style:italic}
+.exp b{font-style:normal}
+.exp.ok{border-color:#4A9B6F}
+.exp.bad{border-color:#C0392B}
+</style>
+</head>
+<body>
+<div class="hd">
+  <h1>Long Bone Anatomy</h1>
+  <p>Match each label to the correct region</p>
+</div>
+
+<div class="wrap">
+<svg viewBox="0 0 500 620" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="bg" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0%" stop-color="#CEC4AE"/>
+    <stop offset="18%" stop-color="#EDE5D0"/>
+    <stop offset="52%" stop-color="#F6F0E5"/>
+    <stop offset="82%" stop-color="#EDE5D0"/>
+    <stop offset="100%" stop-color="#CEC4AE"/>
+  </linearGradient>
+  <linearGradient id="pg" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0%" stop-color="#8AB4CC" stop-opacity=".12"/>
+    <stop offset="50%" stop-color="#A8CBE2" stop-opacity=".82"/>
+    <stop offset="100%" stop-color="#8AB4CC" stop-opacity=".12"/>
+  </linearGradient>
+</defs>
+
+<!--
+  BONE STRUCTURE (top to bottom):
+    Epiphysis dome:   y=26–90
+    Physis band:      y=90–98
+    Metaphysis:       y=98–178  (tapers from wide to shaft width)
+    Apophysis bump:   y=178–225 (on right side, at metaphysis/shaft junction)
+    Diaphysis shaft:  y=225–440
+    [mirrors below]
+-->
+<path d="
+  M 155,26
+  C 200,26 224,55 224,90
+  L 224,98
+  C 220,112 194,148 193,178
+  Q 212,188 230,200
+  Q 212,218 193,225
+  L 193,440
+  C 194,478 220,508 224,512
+  L 224,520
+  C 224,558 200,588 155,588
+  C 110,588 86,558 86,520
+  L 86,512
+  C 80,508 106,478 117,440
+  L 117,178
+  C 106,148 80,112 86,98
+  L 86,90
+  C 86,55 110,26 155,26
+  Z"
+  fill="url(#bg)" stroke="#A8936C" stroke-width="1.8" stroke-linejoin="round"/>
+
+<!-- Cortical highlight stripe -->
+<path d="M 155,38 C 168,38 178,52 180,90 L 180,98 C 178,115 170,148 170,178 L 170,225 L 170,440 C 172,468 178,498 178,512"
+  fill="none" stroke="#F8F3EB" stroke-width="5" stroke-linecap="round" opacity=".4"/>
+
+<!-- Trabecular hints at epiphysis ends -->
+<line x1="112" y1="50" x2="140" y2="72" stroke="#D0C4AA" stroke-width="1" opacity=".5"/>
+<line x1="162" y1="40" x2="178" y2="68" stroke="#D0C4AA" stroke-width="1" opacity=".5"/>
+<line x1="128" y1="544" x2="152" y2="568" stroke="#D0C4AA" stroke-width="1" opacity=".5"/>
+<line x1="168" y1="538" x2="182" y2="562" stroke="#D0C4AA" stroke-width="1" opacity=".5"/>
+
+<!-- TOP PHYSIS BAND -->
+<path d="M 86,90 L 224,90 L 224,98 L 86,98 Z" fill="url(#pg)"/>
+<line x1="86" y1="90" x2="224" y2="90" stroke="#6A9EC0" stroke-width="1.2" stroke-dasharray="5,3" opacity=".75"/>
+<line x1="86" y1="98" x2="224" y2="98" stroke="#6A9EC0" stroke-width="1.2" stroke-dasharray="5,3" opacity=".75"/>
+
+<!-- BOTTOM PHYSIS BAND -->
+<path d="M 86,512 L 224,512 L 224,520 L 86,520 Z" fill="url(#pg)"/>
+<line x1="86" y1="512" x2="224" y2="512" stroke="#6A9EC0" stroke-width="1.2" stroke-dasharray="5,3" opacity=".75"/>
+<line x1="86" y1="520" x2="224" y2="520" stroke="#6A9EC0" stroke-width="1.2" stroke-dasharray="5,3" opacity=".75"/>
+
+<!-- "mirrors below" label on left margin -->
+<text x="52" y="370" font-family="Georgia,serif" font-size="8.5" fill="#BBA878"
+  text-anchor="middle" transform="rotate(-90,52,370)" opacity=".85">↑ same pattern mirrors below ↓</text>
+
+<!-- CONNECTOR DOTS + LINES -->
+
+<!-- 1. Epiphysis — top dome right -->
+<circle cx="224" cy="60" r="4.5" fill="#2B5F8E" opacity=".9"/>
+<line x1="228" y1="60" x2="275" y2="57" stroke="#2B5F8E" stroke-width="1.2" stroke-dasharray="4,3" opacity=".55"/>
+
+<!-- 2. Physis — right end of top physis band -->
+<circle cx="224" cy="94" r="4.5" fill="#4A87B5" opacity=".9"/>
+<line x1="228" y1="94" x2="275" y2="94" stroke="#4A87B5" stroke-width="1.2" stroke-dasharray="4,3" opacity=".55"/>
+
+<!-- 3. Metaphysis — right edge mid-taper -->
+<circle cx="206" cy="138" r="4.5" fill="#2B5F8E" opacity=".9"/>
+<line x1="210" y1="138" x2="275" y2="138" stroke="#2B5F8E" stroke-width="1.2" stroke-dasharray="4,3" opacity=".55"/>
+
+<!-- 4. Apophysis — tip of bump (now at metaphysis/shaft junction) -->
+<circle cx="230" cy="200" r="4.5" fill="#2B5F8E" opacity=".9"/>
+<line x1="234" y1="200" x2="275" y2="197" stroke="#2B5F8E" stroke-width="1.2" stroke-dasharray="4,3" opacity=".55"/>
+
+<!-- 5. Diaphysis — right shaft mid -->
+<circle cx="193" cy="335" r="4.5" fill="#2B5F8E" opacity=".9"/>
+<line x1="197" y1="335" x2="275" y2="330" stroke="#2B5F8E" stroke-width="1.2" stroke-dasharray="4,3" opacity=".55"/>
+
+<!-- LABEL SELECTS via foreignObject -->
+
+<!-- 1. Epiphysis -->
+<foreignObject x="276" y="44" width="170" height="26">
+  <select xmlns="http://www.w3.org/1999/xhtml" data-label="label1" data-answer="Epiphysis">
+    <option value="">— select —</option>
+    <option value="Epiphysis">Epiphysis</option>
+    <option value="Physis">Physis</option>
+    <option value="Metaphysis">Metaphysis</option>
+    <option value="Diaphysis">Diaphysis</option>
+    <option value="Apophysis">Apophysis</option>
+  </select>
+</foreignObject>
+
+<!-- 2. Physis -->
+<foreignObject x="276" y="81" width="170" height="26">
+  <select xmlns="http://www.w3.org/1999/xhtml" data-label="label2" data-answer="Physis">
+    <option value="">— select —</option>
+    <option value="Epiphysis">Epiphysis</option>
+    <option value="Physis">Physis</option>
+    <option value="Metaphysis">Metaphysis</option>
+    <option value="Diaphysis">Diaphysis</option>
+    <option value="Apophysis">Apophysis</option>
+  </select>
+</foreignObject>
+
+<!-- 3. Metaphysis -->
+<foreignObject x="276" y="125" width="170" height="26">
+  <select xmlns="http://www.w3.org/1999/xhtml" data-label="label3" data-answer="Metaphysis">
+    <option value="">— select —</option>
+    <option value="Epiphysis">Epiphysis</option>
+    <option value="Physis">Physis</option>
+    <option value="Metaphysis">Metaphysis</option>
+    <option value="Diaphysis">Diaphysis</option>
+    <option value="Apophysis">Apophysis</option>
+  </select>
+</foreignObject>
+
+<!-- 4. Apophysis -->
+<foreignObject x="276" y="184" width="170" height="26">
+  <select xmlns="http://www.w3.org/1999/xhtml" data-label="label4" data-answer="Apophysis">
+    <option value="">— select —</option>
+    <option value="Epiphysis">Epiphysis</option>
+    <option value="Physis">Physis</option>
+    <option value="Metaphysis">Metaphysis</option>
+    <option value="Diaphysis">Diaphysis</option>
+    <option value="Apophysis">Apophysis</option>
+  </select>
+</foreignObject>
+
+<!-- 5. Diaphysis -->
+<foreignObject x="276" y="317" width="170" height="26">
+  <select xmlns="http://www.w3.org/1999/xhtml" data-label="label5" data-answer="Diaphysis">
+    <option value="">— select —</option>
+    <option value="Epiphysis">Epiphysis</option>
+    <option value="Physis">Physis</option>
+    <option value="Metaphysis">Metaphysis</option>
+    <option value="Diaphysis">Diaphysis</option>
+    <option value="Apophysis">Apophysis</option>
+  </select>
+</foreignObject>
+
+</svg>
+</div>
+
+<div class="ctrls">
+  <button class="btn-go" onclick="check()">Check answers</button>
+  <button class="btn-try" id="btnReset" onclick="reset()">Try again</button>
+</div>
+<div class="result" id="msg"></div>
+<div class="exps" id="exps"></div>
+
+<script>
+const EXP={
+  label1:{term:"Epiphysis",text:"The rounded end of the bone, covered in articular cartilage at the joint surface. In a skeletally immature athlete it sits above the physis — and the physis, not this, is the structural weak point."},
+  label2:{term:"Physis",text:"The growth plate. A cartilaginous disc between epiphysis and metaphysis, up to 5× weaker than the surrounding ligaments. In the adolescent this is the weak link — not the tendon. Rotator cuff in a 14-year-old is a red flag, not a diagnosis."},
+  label3:{term:"Metaphysis",text:"The flared transitional zone between physis and shaft. Highly vascularised. The first place marrow oedema appears on MRI in physeal stress injuries — often before the patient reports significant pain."},
+  label4:{term:"Apophysis",text:"A traction epiphysis — where a major tendon anchors into growing bone, right at the metaphysis/shaft junction. Sever's (heel), Osgood-Schlatter (knee), and olecranon apophysitis all live here. The most common category of growth plate injury in clinical practice."},
+  label5:{term:"Diaphysis",text:"The cortical shaft — stiffest, strongest segment. Adult overuse pathologies (plantar fasciitis, tennis elbow, rotator cuff tendinopathy) live structurally in this zone. Adolescents under normal training loads rarely injure the diaphysis."}
+};
+const MSG=["Zero out of five — worth re-reading from the physis outward.","One. The physis is the key that unlocks the rest.","Two. The taxonomy is forming. Check the explanations.","Three. Solid start — see what tripped you up.","Four — one to revisit. Check the explanation below.","Five out of five. You're thinking from the growth plate up."];
+function check(){
+  const s=[...document.querySelectorAll("select[data-label]")];
+  if(s.some(x=>!x.value)){document.getElementById("msg").textContent="Select an answer for each label first.";return;}
+  let n=0;
+  s.forEach(x=>{const ok=x.value===x.dataset.answer;x.classList.add(ok?"ok":"bad");x.disabled=true;if(ok)n++;});
+  document.getElementById("msg").innerHTML=`<span class="sc">${n}/5</span> — ${MSG[n]}`;
+  const d=document.getElementById("exps");d.innerHTML="";
+  s.forEach(x=>{const ok=x.value===x.dataset.answer;const e=EXP[x.dataset.label];const el=document.createElement("div");el.className=`exp ${ok?"ok":"bad"}`;el.innerHTML=`<b>${ok?"✓":"✗"} ${e.term}:</b> ${e.text}`;d.appendChild(el);});
+  document.getElementById("btnReset").style.display="inline-block";
+  document.querySelector(".btn-go").disabled=true;
+}
+function reset(){
+  document.querySelectorAll("select[data-label]").forEach(x=>{x.value="";x.classList.remove("ok","bad");x.disabled=false;});
+  document.getElementById("msg").textContent="";document.getElementById("exps").innerHTML="";
+  document.getElementById("btnReset").style.display="none";document.querySelector(".btn-go").disabled=false;
+}
+</script>
+</body>
+</html>
